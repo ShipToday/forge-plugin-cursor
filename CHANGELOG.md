@@ -4,6 +4,16 @@ All notable changes to the Forge by ShipToday plugin for Cursor are documented
 in this file. The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.22.0] - 2026-12-01
+
+### Changed
+- **The routing skill and hooks match Forge 2.22.0.** Forge now records work
+  done outside a workflow whether or not it asks about a ticket. When an
+  organization has the ticket question turned off, the routing skill posts the
+  one completion Forge gives it without asking anything, and the session keeps
+  its time checkpoints. The observer's directives now speak of the ticket
+  offer rather than tracking.
+
 ## [2.21.0] - 2026-11-24
 
 ### Changed
