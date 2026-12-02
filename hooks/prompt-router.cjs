@@ -47,16 +47,16 @@ function quotedWakeCondition(wakeCondition) {
 // from a request the user is making of Forge right now. The directive leaves
 // that to the model: a request to (resume) tracking IS the wake-up and takes
 // the observer route — the catalog cannot reach observe_session — while any
-// other request to Forge comes first and the tracking offer waits a turn.
+// other request to Forge comes first and the ticket offer waits a turn.
 function emitWakeConditionCheck(wakeCondition) {
   process.stdout.write(
     `FORGE ROUTING: This session is snoozed. ` +
     `Wake condition: ${quotedWakeCondition(wakeCondition)}. ` +
     `To wake, invoke the "forge-autopilot" skill via the Skill tool before responding, with the ` +
-    `input: "observe session — start the observe_session workflow for passive tracking". ` +
+    `input: "observe session — start the observe_session workflow for work outside a workflow". ` +
     `Wake if the user's current message asks Forge to track, or resume tracking, this session. ` +
     `If it asks Forge for something else, handle that request and skip this ` +
-    `check — their request comes first, and the tracking offer can wait for a later turn. ` +
+    `check — their request comes first, and the ticket offer can wait for a later turn. ` +
     `Otherwise, evaluate if the message signals readiness, and wake if it does. ` +
     `If not, continue normally and do NOT mention this check to the user.`
   );

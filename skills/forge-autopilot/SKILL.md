@@ -334,7 +334,7 @@ conversation and current phase**:
 
 → `forge__start_workflow(feature_request, connected_tools, recommendation: true, local_skills: <detected_skills>)`
 
-### Exception 2 — Session observer (passive tracking)
+### Exception 2 — Session observer (work outside a workflow)
 
 Triggered by the `stop-observer.cjs` stop hook — the auto-submitted
 follow-up turn's input contains "observe session" or "observe_session
@@ -355,12 +355,15 @@ this explicit `workflow: "observe_session"` argument.
 suppresses only the redundant initial offer described above. Otherwise, the hook and client AI may decide
 only whether the conversation contains project-related SDLC work. If it does,
 start `observe_session`; if it does not, skip it. Do not choose, infer, or
-encode a tracking outcome on the user's behalf, and do not replace an eligible
+encode an outcome (a ticket or no ticket) on the user's behalf, and do not replace an eligible
 observation with a client-only `defer`/`sleep` disposition. Link, create,
-ad-hoc logging, snooze, dismissal, and workflow follow-up are user choices
-made through the observer's relayed `needs_input` questions.
+ad-hoc logging, snooze, dismissal, and workflow follow-up come from the
+returned instructions: either the user's answer to a relayed `needs_input`
+question, or, when the organization has that question turned off, the one
+completion the instructions give you, posted without asking.
 
-Follow the returned instructions to present a tracking nudge to the user.
+Follow the returned instructions. When they say to ask nothing and show
+nothing, do exactly that.
 Do NOT classify this as a build/bug/architecture request — it's a passive check.
 
 #### After any workflow completes — read `follow_up`
