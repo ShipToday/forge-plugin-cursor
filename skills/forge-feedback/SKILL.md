@@ -37,43 +37,13 @@ until the user has seen the exact payload and explicitly confirmed.
 
 ## Question delivery
 
-### Codex question lifetime
-
-For fixed choices, prefer supported, permitted native UI. Forge may use a
-negotiated MCP form; after an answered RE-ENTRY, never ask the question again.
-Otherwise use `request_user_input` or `request_user_input_async` only when
-callable and permitted for this question's purpose in the current mode.
-Assess MCP forms and each host tool independently. In Default mode, a
-Plan-only blocking tool does not prohibit the async tool: check its own
-permissions before numbered text. An unexplained MCP rejection is not a
-policy-wide denial. Explicit policy prohibiting the question across routes
-still applies.
-Prefer a compatible blocking control. A permitted async picker may be used
-once; its string options carry exact labels, so show descriptions and full
-approval material in prose before opening it. Respect each tool's actual
-schema: blocking input accepts 2–3 options; that limit does not apply to every
-native control. Do not remove choices to make them fit.
-
-An acknowledgment such as `accepted:true` records submitted delivery only,
-with no answer. Retain the pending question ID, step token and option keys;
-wait for the actual user selection or explicit typed reply before dependent
-work. The async picker can close at turn end or timeout: show the same
-numbered recovery choices before ending the turn unless the user has already
-answered. Never re-open it automatically, force Plan mode, probe forbidden
-tools, or keep it alive with sleeps or polling. A resolved UI event can be
-cleanup, not an answer. Do not bypass host policy rejection through another
-tool. When native input is unavailable or prohibited, use persistent numbered
-choices. Other hosts keep their permitted native controls and existing wait
-protocol.
-
-### Feedback confirmation
-
-Use a compatible, permitted host-native control (a structured user-input
-tool if available). Keep the full sanitized payload in prose
-before the picker. Question delivery does not authorize sending: only an
-explicit **Send it** answer for that exact payload does. A revised payload
-requires a new confirmation. If native input is unavailable or prohibited,
-show the same choices as a numbered list and wait for an explicit reply.
+Show the exact sanitized payload before asking the user to confirm. Use a
+compatible, permitted native question tool for fixed choices. If native
+controls are unavailable or close unanswered, show the same choices as a
+numbered list where host policy permits asking. Wait for the user to
+explicitly choose **Send it** for that payload. A submission acknowledgment,
+dismissal, or preselected default supplies no confirmation. A revised payload
+requires a new confirmation.
 
 ## Step 1 — Collect the feedback
 

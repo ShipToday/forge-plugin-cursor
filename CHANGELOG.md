@@ -4,6 +4,14 @@ All notable changes to the Forge by ShipToday plugin for Cursor are documented
 in this file. The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.23.0] - 2026-12-05
+
+### Changed
+- Clarified how Forge asks for decisions in Cursor. Pending workflow questions
+  use numbered choices in chat so you can reply on your next turn. Feedback
+  and workflow administration use a compatible native question tool when
+  available, with numbered choices if the controls close unanswered.
+
 ## [2.22.0] - 2026-12-01
 
 ### Changed
