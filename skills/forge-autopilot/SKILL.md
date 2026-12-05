@@ -121,35 +121,6 @@ chaining; those examples omit conditional host-only fields for readability.
 
 ## Step 2: Route the request
 
-### Codex question lifetime
-
-For fixed choices, prefer supported, permitted native UI. Forge may use a
-negotiated MCP form; after an answered RE-ENTRY, never ask the question again.
-Otherwise use `request_user_input` or `request_user_input_async` only when
-callable and permitted for this question's purpose in the current mode.
-Assess MCP forms and each host tool independently. In Default mode, a
-Plan-only blocking tool does not prohibit the async tool: check its own
-permissions before numbered text. An unexplained MCP rejection is not a
-policy-wide denial. Explicit policy prohibiting the question across routes
-still applies.
-Prefer a compatible blocking control. A permitted async picker may be used
-once; its string options carry exact labels, so show descriptions and full
-approval material in prose before opening it. Respect each tool's actual
-schema: blocking input accepts 2–3 options; that limit does not apply to every
-native control. Do not remove choices to make them fit.
-
-An acknowledgment such as `accepted:true` records submitted delivery only,
-with no answer. Retain the pending question ID, step token and option keys;
-wait for the actual user selection or explicit typed reply before dependent
-work. The async picker can close at turn end or timeout: show the same
-numbered recovery choices before ending the turn unless the user has already
-answered. Never re-open it automatically, force Plan mode, probe forbidden
-tools, or keep it alive with sleeps or polling. A resolved UI event can be
-cleanup, not an answer. Do not bypass host policy rejection through another
-tool. When native input is unavailable or prohibited, use persistent numbered
-choices. Other hosts keep their permitted native controls and existing wait
-protocol.
-
 ### Trigger rule — check before calling Forge
 
 Forge starts only when the user's **current message** asks for it by name: it
@@ -423,8 +394,22 @@ After calling `start_workflow`, Forge returns step-by-step instructions.
 Follow them:
 
 1. Execute each step as instructed
-2. Follow the returned question-delivery instructions. Forge may deliver a native MCP form and return the answered step directly; do not ask the same question again after RE-ENTRY. Otherwise, on Cursor, ask in your reply and end your turn: render bounded choices as a numbered list (`1.`, `2.`, `3.`...) and tell the user to enter one number; for multi-select, ask for comma-separated numbers. Do not use `AskQuestion` for a Forge decision — Forge accepts an answer only after the user's next message, so an answer gathered through `AskQuestion` is refused. Keep genuinely open-ended prompts as free text.
-3. A tool submission acknowledgment means submitted, not displayed or answered. Wait for the actual user answer before dependent work. Preserve the question ID, step token, option order and labels. Post the actual answer through the returned `user_answer` path. Never convert dismissal, failure, empty input, an invalid/out-of-range number, or a preselected default into `TBD` or approval. Keep the decision identifiable to the user. Read-only recovery does not re-present; use `question_resume: true` with the returned identity on an explicit resume.
+2. Follow the returned question-delivery instructions. When Forge returns an
+   answered RE-ENTRY, continue the step without asking again. For a pending
+   Forge question on Cursor, ask in your reply where host policy permits
+   asking, then end the turn. Show the full approval material and all choices
+   as a numbered list in the original order. Ask for one number for single
+   selection or comma-separated numbers for multiple selections. Keep
+   open-ended prompts as free text. Do not use `AskQuestion` for a pending
+   Forge decision. The guard uses the user's next message as answer evidence.
+3. Treat a submission acknowledgment as a delivery receipt only. Wait for the
+   user's explicit selection or typed reply before dependent work. Preserve
+   the question ID, step token, and the option keys, labels, and order. Use
+   Forge's returned postback instructions to record the actual answer. A
+   dismissal, failure, empty or invalid reply, or preselected default cannot
+   authorize work or supply a placeholder answer. Use read-only recovery to
+   inspect the pending checkpoint. Use `question_resume: true` with the
+   returned identity only when the user explicitly asks to resume delivery.
 4. After completing each step, call `forge__update_state` with the results
    AND the `step_token` from the most recent response (see below)
 5. If Forge returns `needsDisambiguation` or `needsIntentClassification`,
