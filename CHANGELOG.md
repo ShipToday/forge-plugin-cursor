@@ -4,6 +4,15 @@ All notable changes to the Forge by ShipToday plugin for Cursor are documented
 in this file. The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.25.0] - 2026-12-11
+
+### Added
+- After a run, Forge can offer what comes next as a card: a follow-up
+  workflow your admin set up, or one next workflow the run points to. In
+  Cursor, Start in a new session is a link that opens a chat with the prompt
+  for you to confirm, and Do it here is a reply. Send a handoff's pickup
+  prompt to start it.
+
 ## [2.24.0] - 2026-12-09
 
 ### Changed
