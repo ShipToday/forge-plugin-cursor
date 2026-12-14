@@ -4,6 +4,16 @@ All notable changes to the Forge by ShipToday plugin for Cursor are documented
 in this file. The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.27.0] - 2026-12-14
+
+### Added
+- Admins can set a workflow's After completion handoffs by describing them
+  to the workflow skill. When you describe work that comes after the main
+  job, the skill asks whether it is a step in this workflow or another
+  workflow offered once a run finishes, and who it is offered to. A handoff
+  is saved as the workflow's After completion setting, without copying the
+  workflow's steps.
+
 ## [2.26.0] - 2026-12-11
 
 ### Added
