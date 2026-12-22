@@ -212,6 +212,8 @@ function buildCheckpointResponse(durationMs, state, stateFilePath, event, resolv
         cache_creation_flat: m.cacheCreationFlat,
         output: m.output,
         model_name: m.modelName,
+        // Usage a fork copied from another session belongs to that session.
+        ...(m.sessionId ? { client_session_id: m.sessionId } : {}),
       }));
       tokenPayload = `, token_usage: ${JSON.stringify(tu)}`;
     }
