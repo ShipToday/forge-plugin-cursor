@@ -4,6 +4,12 @@ All notable changes to the Forge by ShipToday plugin for Cursor are documented
 in this file. The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.28.0] - 2026-12-21
+
+### Changed
+- Version matches Forge 2.28.0, which counts the tokens of Claude Code Workflow
+  agents. Cursor does not report token usage, so nothing changes in Cursor.
+
 ## [2.27.0] - 2026-12-14
 
 ### Added
