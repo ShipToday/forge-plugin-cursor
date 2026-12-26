@@ -4,6 +4,23 @@ All notable changes to the Forge by ShipToday plugin for Cursor are documented
 in this file. The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.30.0] - 2026-12-25
+
+### Added
+- Admins can manage Standards from chat. A Standard describes an outcome your
+  organization or a team expects wherever it is relevant, such as "always
+  assess operating costs". Forge shows the exact wording and who it covers,
+  and saves only after you approve.
+- Forge tells a standing expectation apart from a change to one workflow and
+  from ordinary work, and takes each to the right place.
+
+### Changed
+- During a run, the agent considers your organization's Standards before each
+  step, passes them on when it hands work to another agent, and reports a
+  result for each one.
+- When a Standard calls for a check the planned steps don't cover, Forge can
+  show the added check before the run starts, and you can continue without it.
+
 ## [2.29.0] - 2026-12-21
 
 ### Changed
