@@ -4,6 +4,24 @@ All notable changes to the Forge by ShipToday plugin for Cursor are documented
 in this file. The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.32.0] - 2026-12-29
+
+### Added
+- A session outside a workflow now shows what was done in the dashboard's
+  Activities. At each silent check-in the agent adds one short line about the
+  work and its stage. It is told never to name people or customers.
+
+### Changed
+- When one of your organization's Standards bears on a request and no step
+  covers it, Forge adds a step or a sign-off for it and shows it before the
+  run starts. Admins choose whether to include each one. Anyone else can leave
+  one out by saying so, such as "skip step 3".
+- Workflows in the Library that your organization hasn't added run only when
+  you ask for one by name. Any other request that no workflow fits gets a
+  one-time plan.
+- The workflow skill explains that Forge's built-in workflows start switched
+  off, so removing your organization's version of one stops it running.
+
 ## [2.30.0] - 2026-12-25
 
 ### Added

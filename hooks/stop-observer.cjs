@@ -141,6 +141,20 @@ function milestoneReached(state, sessionState) {
 
 // -- Directives ---------------------------------------------------------------
 
+// More unsent stretches than this means a server that keeps refusing them, so
+// asking for a line each would only make every checkpoint longer.
+const MAX_EARLIER_LINES = 10;
+
+/** Asks for a line per measured stretch the guard will attach to this checkpoint. */
+function earlierActivityRequest(state) {
+  const pending = Array.isArray(state.unrecorded_activity) ? state.unrecorded_activity : [];
+  if (!pending.length || pending.length > MAX_EARLIER_LINES) return '';
+  return `Also add earlier_activity: an array with one such line for each of these earlier stretches of work, in this order. ` +
+    `Each one ended when a Forge run started in this session: ` +
+    `${pending.map((item) => `${item.start} to ${item.end}`).join('; ')}. ` +
+    `Leave earlier_activity out if you can't tell what was done in each one; never guess. `;
+}
+
 /**
  * Build a silent checkpoint directive. Tells Claude to call forge__update_state
  * with the engineering-time delta — no user interaction, no visible output.
@@ -234,6 +248,11 @@ function buildCheckpointResponse(durationMs, state, stateFilePath, event, resolv
       `event_type: observation_outcome, ` +
       `activity_window: ${JSON.stringify(window)}, ` +
       `work_item_key: ${workItemKey}, sdlc_stage: ${state.sdlc_stage || 'other'}${skillPayload}${tokenPayload}${clientSessionPayload} }". ` +
+      `Before calling, add activity_summary to state_updates: one short line on what was done since the last checkpoint, ` +
+      `e.g. "Fixed the login retry". Describe the work; never name people or customers. ` +
+      `Leave activity_summary out if nothing was done. ` +
+      `Set sdlc_stage to the stage of that work: planning, design, development, testing, deployment, maintenance or other. ` +
+      `${earlierActivityRequest(state)}` +
       `After calling the tool, continue normally without any additional output about this checkpoint.`,
   });
 }

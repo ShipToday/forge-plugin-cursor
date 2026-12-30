@@ -47,7 +47,8 @@ planning or shipping work or mentions a ticket like `PROJ-123`.
     workflows and snoozed sessions; it never reads your message to decide
     anything)
   - `stop` → `stop-observer.cjs` (passive session observation and silent
-    checkpoints to record engineering time)
+    checkpoints that record engineering time with a one-line summary of the
+    work, shown in the dashboard's Activities)
   - `preToolUse` → `workflow-guard.cjs` (holds tools while a question is
     waiting for you or a write is waiting for your approval)
   - `postToolUse` → `workflow-tracker.cjs` (tracks workflow state transitions
