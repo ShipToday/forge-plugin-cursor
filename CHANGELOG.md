@@ -4,6 +4,19 @@ All notable changes to the Forge by ShipToday plugin for Cursor are documented
 in this file. The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.33.0] - 2026-12-30
+
+### Fixed
+- While Forge waits for your answer or approval, it again holds changes made
+  through the Linear connector. Linear renamed its tools on 2026-12-21, so
+  creating, editing or deleting a ticket, comment, project or document could go
+  through before you answered. Linear's customer and feature flag tools aren't
+  held yet.
+
+### Changed
+- The Forge skill recognizes the Linear connector by its current tool names, and
+  still by the older ones.
+
 ## [2.32.0] - 2026-12-29
 
 ### Added
